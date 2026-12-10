@@ -41,13 +41,15 @@ header.nav{position:sticky;top:0;z-index:60;background:rgba(7,11,22,.72);backdro
 .nav-links a:hover{color:var(--ink)}
 .nav-cta{background:var(--grad);color:#fff;padding:9px 18px;border-radius:10px;font-size:14px;font-weight:700;box-shadow:0 4px 18px rgba(109,40,217,.35)}
 .nav-cta:hover{filter:brightness(1.08)}
-.nav-burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;cursor:pointer}
+.lang-toggle{background:var(--glass);border:1px solid var(--line2);color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;padding:7px 14px;border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s;flex:none}
+.lang-toggle:hover{border-color:rgba(139,92,246,.6);background:var(--glass2)}
+.nav-burger{display:none;background:none;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;cursor:pointer}
 .nav-burger svg{width:20px;height:20px;stroke:var(--ink)}
 .nav-mob{display:none;flex-direction:column;gap:4px;padding:10px 24px 18px;border-bottom:1px solid var(--line);background:rgba(7,11,22,.96)}
 .nav-mob a{padding:10px 4px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
 .nav-mob a:last-child{border-bottom:none}
 .nav-mob.open{display:flex}
-@media(max-width:860px){.nav-links{display:none}.nav-burger{display:block}}
+@media(max-width:860px){.nav-links{display:none}.lang-toggle{margin-left:auto}.nav-burger{display:block}}
 /* ---------- hero ---------- */
 .hero{padding:96px 0 72px;text-align:center}
 .hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#c4b5fd;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);padding:6px 16px;border-radius:999px}
@@ -139,22 +141,23 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
       OnePass&nbsp;AI
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="./app/workspace.html">Product Center</a>
-      <a href="#centers">Capability Centers</a>
-      <a href="#resources">AI Resources</a>
-      <a href="./app/workspace.html">Unified Workspace</a>
-      <a class="nav-cta" href="./app/">Sign in / Get started</a>
+      <a href="./app/workspace.html" data-i18n="nav.product">Product Center</a>
+      <a href="#centers" data-i18n="nav.centers">Capability Centers</a>
+      <a href="#resources" data-i18n="nav.resources">AI Resources</a>
+      <a href="./app/workspace.html" data-i18n="nav.workspace">Unified Workspace</a>
+      <a class="nav-cta" href="./app/" data-i18n="nav.cta">Sign in / Get started</a>
     </nav>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="切换到中文">中文</button>
     <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false" onclick="var m=document.getElementById('mobnav');var o=m.classList.toggle('open');this.setAttribute('aria-expanded',o)">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
   <nav class="nav-mob" id="mobnav" aria-label="Mobile">
-    <a href="./app/workspace.html">Product Center</a>
-    <a href="#centers" onclick="document.getElementById('mobnav').classList.remove('open')">Capability Centers</a>
-    <a href="#resources" onclick="document.getElementById('mobnav').classList.remove('open')">AI Resources</a>
-    <a href="./app/workspace.html" onclick="document.getElementById('mobnav').classList.remove('open')">Unified Workspace</a>
-    <a href="./app/" onclick="document.getElementById('mobnav').classList.remove('open')">Sign in / Get started</a>
+    <a href="./app/workspace.html" onclick="document.getElementById('mobnav').classList.remove('open')" data-i18n="nav.product">Product Center</a>
+    <a href="#centers" onclick="document.getElementById('mobnav').classList.remove('open')" data-i18n="nav.centers">Capability Centers</a>
+    <a href="#resources" onclick="document.getElementById('mobnav').classList.remove('open')" data-i18n="nav.resources">AI Resources</a>
+    <a href="./app/workspace.html" onclick="document.getElementById('mobnav').classList.remove('open')" data-i18n="nav.workspace">Unified Workspace</a>
+    <a href="./app/" onclick="document.getElementById('mobnav').classList.remove('open')" data-i18n="nav.cta">Sign in / Get started</a>
   </nav>
 </header>
 
@@ -162,18 +165,18 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="wrap">
-      <span class="kicker"><span class="dot"></span> 10 capability centers · 470+ models · BYOK</span>
-      <h1>One platform.<br><em>Create your entire AI world.</em></h1>
-      <p class="sub">From agent collaboration and video creation to game development and product building — let AI genuinely do the work, all in one workspace.</p>
+      <span class="kicker"><span class="dot"></span> <span data-i18n="hero.kicker">10 capability centers · 470+ models · BYOK</span></span>
+      <h1 data-i18n="hero.title" data-i18n-html>One platform.<br><em>Create your entire AI world.</em></h1>
+      <p class="sub" data-i18n="hero.sub">From agent collaboration and video creation to game development and product building — let AI genuinely do the work, all in one workspace.</p>
       <div class="cta-row">
-        <a class="btn btn-pri" href="./app/workspace.html">Start creating
+        <a class="btn btn-pri" href="./app/workspace.html"><span data-i18n="hero.cta1">Start creating</span>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="#centers">Explore capability centers</a>
+        <a class="btn btn-ghost" href="#centers" data-i18n="hero.cta2">Explore capability centers</a>
       </div>
       <div class="stats" role="list">
-        <div class="stat" role="listitem"><b>470+</b><span>AI models</span></div>
-        <div class="stat" role="listitem"><b>10</b><span>Capability centers</span></div>
-        <div class="stat" role="listitem"><b>10</b><span>Languages</span></div>
+        <div class="stat" role="listitem"><b>470+</b><span data-i18n="hero.stat1">AI models</span></div>
+        <div class="stat" role="listitem"><b>10</b><span data-i18n="hero.stat2">Capability centers</span></div>
+        <div class="stat" role="listitem"><b>10</b><span data-i18n="hero.stat3">Languages</span></div>
       </div>
     </div>
   </section>
@@ -182,80 +185,80 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
   <section id="centers">
     <div class="wrap">
       <div class="sec-head">
-        <span class="tag">Capability Centers</span>
-        <h2>Ten centers. Every kind of AI work.</h2>
-        <p>Each center is a focused workspace with real tools. Bring your own API key — your models, your spend, your data.</p>
+        <span class="tag" data-i18n="centers.tag">Capability Centers</span>
+        <h2 data-i18n="centers.h2">Ten centers. Every kind of AI work.</h2>
+        <p data-i18n="centers.p">Each center is a focused workspace with real tools. Bring your own API key — your models, your spend, your data.</p>
       </div>
       <div class="grid10">
         <a class="ccard" href="./app/agents.html">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M8 4h8"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M9.5 16.5h5"/></svg></span>
-          <h3>AI Agents &amp; Pro Workflows</h3>
-          <p>A Master agent plus six specialist agents that plan, delegate and execute real multi-step work.</p>
-          <span class="badge ok">Live</span>
-          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 data-i18n="c1.h3">AI Agents &amp; Pro Workflows</h3>
+          <p data-i18n="c1.p">A Master agent plus six specialist agents that plan, delegate and execute real multi-step work.</p>
+          <span class="badge ok" data-i18n="c1.badge">Live</span>
+          <span class="go"><span data-i18n="centers.go">Open center</span> <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="./app/index.html?ws=drama">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg></span>
-          <h3>AI Video &amp; Short Drama</h3>
-          <p>Script, storyboard, translation and SRT subtitles today; AI video generation is in development.</p>
-          <span class="badge part">Partial · video gen in dev</span>
-          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 data-i18n="c2.h3">AI Video &amp; Short Drama</h3>
+          <p data-i18n="c2.p">Script, storyboard, translation and SRT subtitles today; AI video generation is in development.</p>
+          <span class="badge part" data-i18n="c2.badge">Partial · video gen in dev</span>
+          <span class="go"><span data-i18n="centers.go">Open center</span> <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="./app/index.html?ws=create">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span>
-          <h3>AI Image Creation</h3>
-          <p>Text-to-image generation, a sketch canvas and a personal gallery. Infinite canvas board is planned.</p>
-          <span class="badge part">Partial · plaza in dev</span>
-          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 data-i18n="c3.h3">AI Image Creation</h3>
+          <p data-i18n="c3.p">Text-to-image generation, a sketch canvas and a personal gallery. Infinite canvas board is planned.</p>
+          <span class="badge part" data-i18n="c3.badge">Partial · plaza in dev</span>
+          <span class="go"><span data-i18n="centers.go">Open center</span> <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="./app/index.html?ws=game">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9"/><circle cx="18.5" cy="14" r=".9"/></svg></span>
-          <h3>AI Game Development</h3>
-          <p>Design docs, worldbuilding, quests and balance tools. Engine-level UE5/Unity tooling is planned.</p>
-          <span class="badge part">Partial · engine tools in dev</span>
-          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 data-i18n="c4.h3">AI Game Development</h3>
+          <p data-i18n="c4.p">Design docs, worldbuilding, quests and balance tools. Engine-level UE5/Unity tooling is planned.</p>
+          <span class="badge part" data-i18n="c4.badge">Partial · engine tools in dev</span>
+          <span class="go"><span data-i18n="centers.go">Open center</span> <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="./app/index.html?ws=prod">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18M13 8h4M13 12h4"/></svg></span>
-          <h3>AI Product Development</h3>
-          <p>PRDs, specs, landing copy and launch docs. App &amp; mini-program generators are planned.</p>
-          <span class="badge part">Partial · generators in dev</span>
-          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 data-i18n="c5.h3">AI Product Development</h3>
+          <p data-i18n="c5.p">PRDs, specs, landing copy and launch docs. App &amp; mini-program generators are planned.</p>
+          <span class="badge part" data-i18n="c5.badge">Partial · generators in dev</span>
+          <span class="go"><span data-i18n="centers.go">Open center</span> <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="./app/index.html?ws=ecom">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg></span>
-          <h3>AI Cross-border E-commerce</h3>
-          <p>Listings, localization and ad copy in ten languages. Marketing video awaits a video channel.</p>
-          <span class="badge part">Partial · video pending</span>
-          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 data-i18n="c6.h3">AI Cross-border E-commerce</h3>
+          <p data-i18n="c6.p">Listings, localization and ad copy in ten languages. Marketing video awaits a video channel.</p>
+          <span class="badge part" data-i18n="c6.badge">Partial · video pending</span>
+          <span class="go"><span data-i18n="centers.go">Open center</span> <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="./app/index.html?ws=auto">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M9 18h6"/></svg></span>
-          <h3>AI Automation</h3>
-          <p>Batch runner that processes item lists through any model with templates and one-click export.</p>
-          <span class="badge part">Partial · more flows in dev</span>
-          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 data-i18n="c7.h3">AI Automation</h3>
+          <p data-i18n="c7.p">Batch runner that processes item lists through any model with templates and one-click export.</p>
+          <span class="badge part" data-i18n="c7.badge">Partial · more flows in dev</span>
+          <span class="go"><span data-i18n="centers.go">Open center</span> <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="./app/index.html?ws=code">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-          <h3>AI Coding Tools</h3>
-          <p>Explain, refactor, review and translate code across 470+ models — with per-reply cost readouts.</p>
-          <span class="badge ok">Live</span>
-          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 data-i18n="c8.h3">AI Coding Tools</h3>
+          <p data-i18n="c8.p">Explain, refactor, review and translate code across 470+ models — with per-reply cost readouts.</p>
+          <span class="badge ok" data-i18n="c1.badge">Live</span>
+          <span class="go"><span data-i18n="centers.go">Open center</span> <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="./app/index.html?ws=research">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-          <h3>AI Research Center</h3>
-          <p>Deep-dive briefs, literature scans and a local token-cost calculator for research budgets.</p>
-          <span class="badge ok">Live</span>
-          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 data-i18n="c9.h3">AI Research Center</h3>
+          <p data-i18n="c9.p">Deep-dive briefs, literature scans and a local token-cost calculator for research budgets.</p>
+          <span class="badge ok" data-i18n="c1.badge">Live</span>
+          <span class="go"><span data-i18n="centers.go">Open center</span> <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="ccard" href="./app/index.html?ws=free">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
-          <h3>Free AI Tools</h3>
-          <p>No key, no account, no cost — translation, rewriting, formatting and other everyday utilities.</p>
-          <span class="badge ok">Live · zero key</span>
-          <span class="go">Open center <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3 data-i18n="c10.h3">Free AI Tools</h3>
+          <p data-i18n="c10.p">No key, no account, no cost — translation, rewriting, formatting and other everyday utilities.</p>
+          <span class="badge ok" data-i18n="c10.badge">Live · zero key</span>
+          <span class="go"><span data-i18n="centers.go">Open center</span> <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
     </div>
@@ -265,17 +268,17 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
   <section id="create">
     <div class="wrap">
       <div class="sec-head">
-        <span class="tag">Create</span>
-        <h2>Built for making things.</h2>
-        <p>The creation-first surfaces of OnePass — from a blank page to a finished short drama.</p>
+        <span class="tag" data-i18n="feat.tag">Create</span>
+        <h2 data-i18n="feat.h2">Built for making things.</h2>
+        <p data-i18n="feat.p">The creation-first surfaces of OnePass — from a blank page to a finished short drama.</p>
       </div>
       <div class="feat">
-        <a class="fcard" href="./app/index.html?ws=drama"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.18)" stroke="rgba(196,181,253,.5)"/><rect x="12" y="14" width="48" height="26" rx="3" fill="rgba(99,102,241,.35)"/><path d="M33 22l10 6-10 6z" fill="#e9e4ff"/><rect x="12" y="46" width="30" height="4" rx="2" fill="rgba(196,181,253,.4)"/><rect x="78" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.12)" stroke="rgba(196,181,253,.35)"/><rect x="86" y="14" width="48" height="26" rx="3" fill="rgba(59,130,246,.3)"/><path d="M107 22l10 6-10 6z" fill="#dbe7ff"/><rect x="86" y="46" width="30" height="4" rx="2" fill="rgba(196,181,253,.3)"/><rect x="152" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.08)" stroke="rgba(196,181,253,.25)"/><rect x="160" y="14" width="48" height="26" rx="3" fill="rgba(139,92,246,.22)"/><path d="M181 22l10 6-10 6z" fill="#f3efff"/><rect x="160" y="46" width="30" height="4" rx="2" fill="rgba(196,181,253,.25)"/></svg></span><h3>AI Video &amp; Short Drama</h3><p>Script → storyboard → subtitles, one pipeline.</p><span class="go">Create a drama →</span></a>
-        <a class="fcard" href="./app/index.html?ws=create"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="4" width="212" height="56" rx="6" fill="rgba(139,92,246,.1)" stroke="rgba(196,181,253,.4)"/><path d="M24 44c14-22 22 8 34-12s16 14 28-4 18 10 30-6 20 8 32-8" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="20" r="4" fill="#fbbf24"/><circle cx="150" cy="42" r="5" fill="rgba(59,130,246,.7)"/><rect x="168" y="12" width="26" height="18" rx="3" fill="rgba(139,92,246,.3)"/></svg></span><h3>AI Canvas <span class="badge part">Planned</span></h3><p>Endless board in development — sketch pad is live today.</p><span class="go">Open creation studio →</span></a>
-        <a class="fcard" href="./app/index.html?ws=drama"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="212" height="52" rx="6" fill="rgba(139,92,246,.08)" stroke="rgba(196,181,253,.35)"/><rect x="12" y="14" width="18" height="12" rx="3" fill="rgba(139,92,246,.45)"/><rect x="36" y="16" width="120" height="4" rx="2" fill="rgba(233,228,255,.55)"/><rect x="36" y="24" width="80" height="3" rx="1.5" fill="rgba(196,181,253,.3)"/><rect x="12" y="32" width="18" height="12" rx="3" fill="rgba(59,130,246,.4)"/><rect x="36" y="34" width="140" height="4" rx="2" fill="rgba(233,228,255,.45)"/><rect x="36" y="42" width="60" height="3" rx="1.5" fill="rgba(196,181,253,.3)"/><rect x="160" y="14" width="48" height="12" rx="3" fill="rgba(251,191,36,.35)"/><rect x="160" y="32" width="48" height="12" rx="3" fill="rgba(52,211,153,.3)"/></svg></span><h3>AI Storyboard &amp; Props</h3><p>Shot lists and prop sheets from a single idea.</p><span class="go">Generate boards →</span></a>
-        <a class="fcard" href="./app/index.html?ws=create"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.28)"/><circle cx="36" cy="26" r="10" fill="rgba(233,228,255,.5)"/><path d="M12 52c10-14 22-10 30-2l14 8H12z" fill="rgba(99,102,241,.5)"/><rect x="78" y="6" width="64" height="52" rx="6" fill="rgba(59,130,246,.24)"/><path d="M84 44l16-16 12 10 10-8 20 14z" fill="rgba(233,228,255,.4)"/><circle cx="128" cy="20" r="6" fill="rgba(251,191,36,.6)"/><rect x="152" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.16)"/><rect x="160" y="14" width="48" height="8" rx="3" fill="rgba(233,228,255,.35)"/><rect x="160" y="28" width="36" height="8" rx="3" fill="rgba(233,228,255,.25)"/><rect x="160" y="42" width="44" height="8" rx="3" fill="rgba(233,228,255,.2)"/></svg></span><h3>AI Image Creation</h3><p>Text-to-image with your own key, your own style.</p><span class="go">Generate images →</span></a>
-        <a class="fcard" href="./app/index.html?ws=game"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="212" height="52" rx="6" fill="rgba(59,130,246,.12)" stroke="rgba(196,181,253,.35)"/><rect x="14" y="44" width="40" height="8" rx="2" fill="rgba(139,92,246,.5)"/><rect x="66" y="32" width="34" height="20" rx="2" fill="rgba(139,92,246,.4)"/><rect x="112" y="20" width="30" height="32" rx="2" fill="rgba(139,92,246,.3)"/><rect x="154" y="40" width="52" height="12" rx="2" fill="rgba(139,92,246,.45)"/><rect x="26" y="24" width="12" height="14" rx="3" fill="#fbbf24"/><circle cx="32" cy="28" r="1.6" fill="#1e1b3a"/><circle cx="36" cy="28" r="1.6" fill="#1e1b3a"/><circle cx="196" cy="18" r="5" fill="rgba(251,191,36,.7)"/></svg></span><h3>AI Game Development</h3><p>Worlds, quests and balance sheets for your game.</p><span class="go">Build a game →</span></a>
-        <a class="fcard" href="./app/index.html?ws=prod"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.1)" stroke="rgba(196,181,253,.3)"/><rect x="10" y="12" width="52" height="10" rx="3" fill="rgba(139,92,246,.45)"/><rect x="10" y="26" width="52" height="10" rx="3" fill="rgba(139,92,246,.3)"/><rect x="10" y="40" width="52" height="10" rx="3" fill="rgba(139,92,246,.2)"/><rect x="78" y="6" width="64" height="52" rx="6" fill="rgba(59,130,246,.1)" stroke="rgba(196,181,253,.3)"/><rect x="84" y="12" width="52" height="10" rx="3" fill="rgba(59,130,246,.4)"/><rect x="84" y="26" width="52" height="10" rx="3" fill="rgba(59,130,246,.28)"/><rect x="84" y="40" width="52" height="10" rx="3" fill="rgba(59,130,246,.18)"/><rect x="152" y="6" width="64" height="52" rx="6" fill="rgba(52,211,153,.08)" stroke="rgba(196,181,253,.3)"/><rect x="158" y="12" width="52" height="10" rx="3" fill="rgba(52,211,153,.4)"/><rect x="158" y="26" width="52" height="10" rx="3" fill="rgba(52,211,153,.26)"/><rect x="158" y="40" width="52" height="10" rx="3" fill="rgba(52,211,153,.16)"/></svg></span><h3>AI Product Development</h3><p>From one-line idea to spec, copy and launch plan.</p><span class="go">Start a product →</span></a>
+        <a class="fcard" href="./app/index.html?ws=drama"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.18)" stroke="rgba(196,181,253,.5)"/><rect x="12" y="14" width="48" height="26" rx="3" fill="rgba(99,102,241,.35)"/><path d="M33 22l10 6-10 6z" fill="#e9e4ff"/><rect x="12" y="46" width="30" height="4" rx="2" fill="rgba(196,181,253,.4)"/><rect x="78" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.12)" stroke="rgba(196,181,253,.35)"/><rect x="86" y="14" width="48" height="26" rx="3" fill="rgba(59,130,246,.3)"/><path d="M107 22l10 6-10 6z" fill="#dbe7ff"/><rect x="86" y="46" width="30" height="4" rx="2" fill="rgba(196,181,253,.3)"/><rect x="152" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.08)" stroke="rgba(196,181,253,.25)"/><rect x="160" y="14" width="48" height="26" rx="3" fill="rgba(139,92,246,.22)"/><path d="M181 22l10 6-10 6z" fill="#f3efff"/><rect x="160" y="46" width="30" height="4" rx="2" fill="rgba(196,181,253,.25)"/></svg></span><h3 data-i18n="c2.h3">AI Video &amp; Short Drama</h3><p data-i18n="f1.p">Script → storyboard → subtitles, one pipeline.</p><span class="go" data-i18n="f1.go">Create a drama →</span></a>
+        <a class="fcard" href="./app/index.html?ws=create"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="4" width="212" height="56" rx="6" fill="rgba(139,92,246,.1)" stroke="rgba(196,181,253,.4)"/><path d="M24 44c14-22 22 8 34-12s16 14 28-4 18 10 30-6 20 8 32-8" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="20" r="4" fill="#fbbf24"/><circle cx="150" cy="42" r="5" fill="rgba(59,130,246,.7)"/><rect x="168" y="12" width="26" height="18" rx="3" fill="rgba(139,92,246,.3)"/></svg></span><h3 data-i18n="f2.h3" data-i18n-html>AI Canvas <span class="badge part">Planned</span></h3><p data-i18n="f2.p">Endless board in development — sketch pad is live today.</p><span class="go" data-i18n="f2.go">Open creation studio →</span></a>
+        <a class="fcard" href="./app/index.html?ws=drama"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="212" height="52" rx="6" fill="rgba(139,92,246,.08)" stroke="rgba(196,181,253,.35)"/><rect x="12" y="14" width="18" height="12" rx="3" fill="rgba(139,92,246,.45)"/><rect x="36" y="16" width="120" height="4" rx="2" fill="rgba(233,228,255,.55)"/><rect x="36" y="24" width="80" height="3" rx="1.5" fill="rgba(196,181,253,.3)"/><rect x="12" y="32" width="18" height="12" rx="3" fill="rgba(59,130,246,.4)"/><rect x="36" y="34" width="140" height="4" rx="2" fill="rgba(233,228,255,.45)"/><rect x="36" y="42" width="60" height="3" rx="1.5" fill="rgba(196,181,253,.3)"/><rect x="160" y="14" width="48" height="12" rx="3" fill="rgba(251,191,36,.35)"/><rect x="160" y="32" width="48" height="12" rx="3" fill="rgba(52,211,153,.3)"/></svg></span><h3 data-i18n="f3.h3">AI Storyboard &amp; Props</h3><p data-i18n="f3.p">Shot lists and prop sheets from a single idea.</p><span class="go" data-i18n="f3.go">Generate boards →</span></a>
+        <a class="fcard" href="./app/index.html?ws=create"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.28)"/><circle cx="36" cy="26" r="10" fill="rgba(233,228,255,.5)"/><path d="M12 52c10-14 22-10 30-2l14 8H12z" fill="rgba(99,102,241,.5)"/><rect x="78" y="6" width="64" height="52" rx="6" fill="rgba(59,130,246,.24)"/><path d="M84 44l16-16 12 10 10-8 20 14z" fill="rgba(233,228,255,.4)"/><circle cx="128" cy="20" r="6" fill="rgba(251,191,36,.6)"/><rect x="152" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.16)"/><rect x="160" y="14" width="48" height="8" rx="3" fill="rgba(233,228,255,.35)"/><rect x="160" y="28" width="36" height="8" rx="3" fill="rgba(233,228,255,.25)"/><rect x="160" y="42" width="44" height="8" rx="3" fill="rgba(233,228,255,.2)"/></svg></span><h3 data-i18n="c3.h3">AI Image Creation</h3><p data-i18n="f4.p">Text-to-image with your own key, your own style.</p><span class="go" data-i18n="f4.go">Generate images →</span></a>
+        <a class="fcard" href="./app/index.html?ws=game"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="212" height="52" rx="6" fill="rgba(59,130,246,.12)" stroke="rgba(196,181,253,.35)"/><rect x="14" y="44" width="40" height="8" rx="2" fill="rgba(139,92,246,.5)"/><rect x="66" y="32" width="34" height="20" rx="2" fill="rgba(139,92,246,.4)"/><rect x="112" y="20" width="30" height="32" rx="2" fill="rgba(139,92,246,.3)"/><rect x="154" y="40" width="52" height="12" rx="2" fill="rgba(139,92,246,.45)"/><rect x="26" y="24" width="12" height="14" rx="3" fill="#fbbf24"/><circle cx="32" cy="28" r="1.6" fill="#1e1b3a"/><circle cx="36" cy="28" r="1.6" fill="#1e1b3a"/><circle cx="196" cy="18" r="5" fill="rgba(251,191,36,.7)"/></svg></span><h3 data-i18n="c4.h3">AI Game Development</h3><p data-i18n="f5.p">Worlds, quests and balance sheets for your game.</p><span class="go" data-i18n="f5.go">Build a game →</span></a>
+        <a class="fcard" href="./app/index.html?ws=prod"><span class="fprev" aria-hidden="true"><svg viewBox="0 0 220 64" fill="none"><rect x="4" y="6" width="64" height="52" rx="6" fill="rgba(139,92,246,.1)" stroke="rgba(196,181,253,.3)"/><rect x="10" y="12" width="52" height="10" rx="3" fill="rgba(139,92,246,.45)"/><rect x="10" y="26" width="52" height="10" rx="3" fill="rgba(139,92,246,.3)"/><rect x="10" y="40" width="52" height="10" rx="3" fill="rgba(139,92,246,.2)"/><rect x="78" y="6" width="64" height="52" rx="6" fill="rgba(59,130,246,.1)" stroke="rgba(196,181,253,.3)"/><rect x="84" y="12" width="52" height="10" rx="3" fill="rgba(59,130,246,.4)"/><rect x="84" y="26" width="52" height="10" rx="3" fill="rgba(59,130,246,.28)"/><rect x="84" y="40" width="52" height="10" rx="3" fill="rgba(59,130,246,.18)"/><rect x="152" y="6" width="64" height="52" rx="6" fill="rgba(52,211,153,.08)" stroke="rgba(196,181,253,.3)"/><rect x="158" y="12" width="52" height="10" rx="3" fill="rgba(52,211,153,.4)"/><rect x="158" y="26" width="52" height="10" rx="3" fill="rgba(52,211,153,.26)"/><rect x="158" y="40" width="52" height="10" rx="3" fill="rgba(52,211,153,.16)"/></svg></span><h3 data-i18n="c5.h3">AI Product Development</h3><p data-i18n="f6.p">From one-line idea to spec, copy and launch plan.</p><span class="go" data-i18n="f6.go">Start a product →</span></a>
       </div>
     </div>
   </section>
@@ -284,22 +287,22 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
   <section id="workspace">
     <div class="wrap">
       <div class="wsband">
-        <span class="tag" style="font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#a78bfa">Unified Workspace</span>
-        <h2 style="margin-top:10px">One workspace runs the whole show.</h2>
-        <p>The Master agent coordinates specialists, executes tasks, tracks progress and delivers results — while your account, quota and assets stay in one place.</p>
+        <span class="tag" style="font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#a78bfa" data-i18n="ws.tag">Unified Workspace</span>
+        <h2 style="margin-top:10px" data-i18n="ws.h2">One workspace runs the whole show.</h2>
+        <p data-i18n="ws.p">The Master agent coordinates specialists, executes tasks, tracks progress and delivers results — while your account, quota and assets stay in one place.</p>
         <div class="ws-feats">
-          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M8 4h8"/></svg>Master agent</span>
-          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><circle cx="10" cy="17" r="2.4"/><path d="M10.5 10.5 15 15.5M14.8 9.6l-3.6 5"/></svg>Agent collaboration</span>
-          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Task execution</span>
-          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Task progress</span>
-          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Deliverables</span>
-          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg>Asset library</span>
-          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Account &amp; quota</span>
-          <a class="wf" href="./app/dashboard.html" style="color:#c4b5fd"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Open dashboard</a>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M8 4h8"/></svg><span data-i18n="ws.f1">Master agent</span></span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><circle cx="10" cy="17" r="2.4"/><path d="M10.5 10.5 15 15.5M14.8 9.6l-3.6 5"/></svg><span data-i18n="ws.f2">Agent collaboration</span></span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg><span data-i18n="ws.f3">Task execution</span></span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span data-i18n="ws.f4">Task progress</span></span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ws.f5">Deliverables</span></span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg><span data-i18n="ws.f6">Asset library</span></span>
+          <span class="wf"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span data-i18n="ws.f7">Account &amp; quota</span></span>
+          <a class="wf" href="./app/dashboard.html" style="color:#c4b5fd"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i18n="ws.f8">Open dashboard</span></a>
         </div>
         <div class="ws-cta">
-          <a class="btn btn-pri" href="./app/agents.html">Launch agent workspace</a>
-          <a class="btn btn-ghost" href="./app/workspace.html">Open unified workspace</a>
+          <a class="btn btn-pri" href="./app/agents.html" data-i18n="ws.cta1">Launch agent workspace</a>
+          <a class="btn btn-ghost" href="./app/workspace.html" data-i18n="ws.cta2">Open unified workspace</a>
         </div>
       </div>
     </div>
@@ -309,16 +312,16 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
   <section id="resources">
     <div class="wrap">
       <div class="sec-head">
-        <span class="tag">AI Resources</span>
-        <h2>Everything around the work.</h2>
-        <p>Chat stays in its place — a helper, not the headline. The resources around it do the heavy lifting.</p>
+        <span class="tag" data-i18n="res.tag">AI Resources</span>
+        <h2 data-i18n="res.h2">Everything around the work.</h2>
+        <p data-i18n="res.p">Chat stays in its place — a helper, not the headline. The resources around it do the heavy lifting.</p>
       </div>
       <div class="res">
-        <a class="rcard" href="./app/index.html?ws=models"><b>AI Models &amp; Tools</b><span>Browse 470+ models with live pricing</span></a>
-        <a class="rcard" href="./app/"><b>AI Chat</b><span>Multi-model chat in one workspace</span></a>
-        <a class="rcard" href="./blog/index.html"><b>Prompt &amp; Playbooks</b><span>Guides on agents, cost and workflows</span></a>
-        <a class="rcard" href="./app/index.html?ws=create"><b>Creation Assets</b><span>Gallery, canvas saves and exports</span></a>
-        <a class="rcard" href="https://github.com/Fishbone67/onepass-ai"><b>Developer Resources</b><span>Open repo, docs and schema</span></a>
+        <a class="rcard" href="./app/index.html?ws=models"><b data-i18n="res.r1b">AI Models &amp; Tools</b><span data-i18n="res.r1s">Browse 470+ models with live pricing</span></a>
+        <a class="rcard" href="./app/"><b data-i18n="res.r2b">AI Chat</b><span data-i18n="res.r2s">Multi-model chat in one workspace</span></a>
+        <a class="rcard" href="./blog/index.html"><b data-i18n="res.r3b">Prompt &amp; Playbooks</b><span data-i18n="res.r3s">Guides on agents, cost and workflows</span></a>
+        <a class="rcard" href="./app/index.html?ws=create"><b data-i18n="res.r4b">Creation Assets</b><span data-i18n="res.r4s">Gallery, canvas saves and exports</span></a>
+        <a class="rcard" href="https://github.com/Fishbone67/onepass-ai"><b data-i18n="res.r5b">Developer Resources</b><span data-i18n="res.r5s">Open repo, docs and schema</span></a>
       </div>
     </div>
   </section>
@@ -331,15 +334,89 @@ footer{border-top:1px solid var(--line);padding:44px 0 40px;color:var(--faint);f
       OnePass AI
     </span>
     <nav aria-label="Footer">
-      <a href="./app/">Product</a>
-      <a href="./blog/index.html">Blog</a>
-      <a href="./privacy.html">Privacy</a>
-      <a href="./terms.html">Terms</a>
-      <a href="./refund.html">Refund</a>
+      <a href="./app/" data-i18n="foot.product">Product</a>
+      <a href="./blog/index.html" data-i18n="foot.blog">Blog</a>
+      <a href="./privacy.html" data-i18n="foot.privacy">Privacy</a>
+      <a href="./terms.html" data-i18n="foot.terms">Terms</a>
+      <a href="./refund.html" data-i18n="foot.refund">Refund</a>
       <a href="https://github.com/Fishbone67/onepass-ai">GitHub</a>
     </nav>
-    <span>© 2026 OnePass AI · BYOK · <a href="./about.html">About</a> · <a href="mailto:support@onepassai.app">support@onepassai.app</a></span>
+    <span>© 2026 OnePass AI · BYOK · <a href="./about.html" data-i18n="foot.about">About</a> · <a href="mailto:support@onepassai.app">support@onepassai.app</a></span>
   </div>
 </footer>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="onepass-preview-lang";
+  var ZH={
+    "meta.title":"OnePass AI — 一个平台，你的整个 AI 世界",
+    "nav.product":"产品中心","nav.centers":"能力中心","nav.resources":"AI 资源","nav.workspace":"统一工作台","nav.cta":"登录 / 免费开始",
+    "hero.kicker":"10 大能力中心 · 470+ 模型 · 自带密钥",
+    "hero.title":"一个平台。<br><em>构建你的整个 AI 世界。</em>",
+    "hero.sub":"从智能体协作、视频创作，到游戏开发与产品构建——让 AI 真正替你干活，全部在一个工作台完成。",
+    "hero.cta1":"开始创作","hero.cta2":"探索能力中心",
+    "hero.stat1":"AI 模型","hero.stat2":"能力中心","hero.stat3":"支持语言",
+    "centers.tag":"能力中心",
+    "centers.h2":"十大中心，承接每一类 AI 工作。",
+    "centers.p":"每个中心都是配备真实工具的专属工作区。自带 API 密钥——模型你选、支出你控、数据归你。",
+    "c1.h3":"AI 智能体与专业工作流","c1.p":"一个主控智能体加六个专职智能体，规划、分派并执行真正的多步骤任务。","c1.badge":"已上线",
+    "c2.h3":"AI 视频与短剧","c2.p":"剧本、分镜、翻译与 SRT 字幕现已可用；AI 视频生成开发中。","c2.badge":"部分上线 · 视频生成开发中",
+    "c3.h3":"AI 图像创作","c3.p":"文生图、草图画板与个人图库已可用；无限画布规划中。","c3.badge":"部分上线 · 作品广场开发中",
+    "c4.h3":"AI 游戏开发","c4.p":"设计文档、世界观构建、任务与数值平衡工具已可用；UE5/Unity 引擎级工具规划中。","c4.badge":"部分上线 · 引擎工具开发中",
+    "c5.h3":"AI 产品开发","c5.p":"PRD、规格说明、落地页文案与发布文档已可用；App 与小程序生成器规划中。","c5.badge":"部分上线 · 生成器开发中",
+    "c6.h3":"AI 跨境电商","c6.p":"十种语言的商品 Listing、本地化与广告文案；营销视频待视频通道就绪。","c6.badge":"部分上线 · 视频待接入",
+    "c7.h3":"AI 自动化","c7.p":"批量运行器：用任意模型处理条目清单，支持模板与一键导出。","c7.badge":"部分上线 · 更多流程开发中",
+    "c8.h3":"AI 编程工具","c8.p":"面向 470+ 模型的代码解释、重构、审查与翻译——每次回复都显示成本。",
+    "c9.h3":"AI 研究中心","c9.p":"深度简报、文献扫描，以及本地运行的 token 成本计算器，方便规划研究预算。",
+    "c10.h3":"免费 AI 工具","c10.p":"无需密钥、无需注册、完全免费——翻译、改写、排版等日常工具。","c10.badge":"已上线 · 零密钥",
+    "centers.go":"进入中心",
+    "feat.tag":"创作","feat.h2":"为创造而生。","feat.p":"OnePass 以创作为先的核心入口——从一张白纸到一部成片短剧。",
+    "f1.p":"剧本 → 分镜 → 字幕，一条流水线。","f1.go":"创作短剧 →",
+    "f2.h3":"AI 画布 <span class=\"badge part\">规划中</span>","f2.p":"无限画板开发中——草图画板现已可用。","f2.go":"打开创作工坊 →",
+    "f3.h3":"AI 分镜与道具","f3.p":"从一个想法生成镜头清单与道具表。","f3.go":"生成分镜 →",
+    "f4.p":"用自己的密钥、自己的风格生成图像。","f4.go":"生成图像 →",
+    "f5.p":"为你的游戏构建世界观、任务与数值表。","f5.go":"构建游戏 →",
+    "f6.p":"从一句话想法到规格、文案与发布计划。","f6.go":"启动产品 →",
+    "ws.tag":"统一工作台","ws.h2":"一个工作台，统管全局。",
+    "ws.p":"主控智能体统筹专职智能体、执行任务、跟踪进度并交付成果——而你的账户、额度与资产始终集中在一处。",
+    "ws.f1":"主控智能体","ws.f2":"智能体协作","ws.f3":"任务执行","ws.f4":"任务进度",
+    "ws.f5":"成果交付","ws.f6":"素材库","ws.f7":"账户与额度","ws.f8":"打开仪表盘",
+    "ws.cta1":"进入智能体工作台","ws.cta2":"打开统一工作台",
+    "res.tag":"AI 资源","res.h2":"围绕工作的全部支撑。","res.p":"对话回到它该在的位置——是助手，不是主角。真正干活的，是围绕它的这些资源。",
+    "res.r1b":"AI 模型与工具","res.r1s":"浏览 470+ 模型与实时价格",
+    "res.r2b":"AI 对话","res.r2s":"一个工作台内的多模型对话",
+    "res.r3b":"提示词与实战手册","res.r3s":"智能体、成本与工作流指南",
+    "res.r4b":"创作资产","res.r4s":"图库、画布存档与导出",
+    "res.r5b":"开发者资源","res.r5s":"开源仓库、文档与 Schema",
+    "foot.product":"产品","foot.blog":"博客","foot.privacy":"隐私政策","foot.terms":"服务条款","foot.refund":"退款政策","foot.about":"关于我们"
+  };
+  var snap={};
+  var els=document.querySelectorAll("[data-i18n]");
+  for(var i=0;i<els.length;i++){
+    var el=els[i],k=el.getAttribute("data-i18n");
+    snap[k]=el.hasAttribute("data-i18n-html")?el.innerHTML:el.textContent;
+  }
+  function apply(lang){
+    var zh=lang==="zh";
+    document.documentElement.lang=zh?"zh-CN":"en";
+    document.title=zh?ZH["meta.title"]:snap["meta.title"]||document.title;
+    for(var i=0;i<els.length;i++){
+      var el=els[i],k=el.getAttribute("data-i18n");
+      var v=zh?ZH[k]:snap[k];
+      if(v==null)continue;
+      if(el.hasAttribute("data-i18n-html")){el.innerHTML=v}else{el.textContent=v}
+    }
+    var t=document.getElementById("langToggle");
+    if(t){t.textContent=zh?"EN":"中文";t.setAttribute("aria-label",zh?"Switch to English":"切换到中文")}
+    try{localStorage.setItem(KEY,lang)}catch(e){}
+  }
+  var lang="en";
+  try{if(localStorage.getItem(KEY)==="zh")lang="zh"}catch(e){}
+  apply(lang);
+  var btn=document.getElementById("langToggle");
+  if(btn){btn.addEventListener("click",function(){lang=lang==="zh"?"en":"zh";apply(lang)})}
+})();
+</script>
 </body>
 </html>
